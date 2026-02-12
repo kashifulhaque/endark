@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>endark — Monochrome Dark CSS Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="endark.css" />
+  <style>
+    /* page-specific showcase styles */
+    .showcase {
+      margin-bottom: 4rem;
+    }
+
+    .showcase-label {
+      color: var(--ed-gray-600);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--ed-color-border);
+    }
+
+    .showcase-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .showcase-row--center {
+      align-items: center;
+    }
+
+    /* code snippets */
+    .code-block {
+      position: relative;
+      background: var(--ed-color-surface);
+      border: 1px solid var(--ed-color-border);
+      border-radius: var(--ed-radius-md);
+      padding: 1rem 1.25rem;
+      overflow-x: auto;
+      margin: 1rem 0 0;
+      font-family: var(--ed-font-mono);
+      font-size: 0.8125rem;
+      line-height: 1.7;
+      color: var(--ed-color-text);
+      white-space: pre;
+    }
+
+    .code-block .kw {
+      color: var(--ed-gray-500);
+    }
+
+    .code-block .str {
+      color: var(--ed-gray-400);
+    }
+
+    .code-block .tag {
+      color: var(--ed-gray-200);
+    }
+
+    .code-block .attr {
+      color: var(--ed-gray-400);
+    }
+
+    .code-block .cmt {
+      color: var(--ed-gray-700);
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.625rem;
+      right: 0.625rem;
+      background: var(--ed-gray-800);
+      border: 1px solid var(--ed-glass-border);
+      border-radius: var(--ed-radius-sm);
+      color: var(--ed-color-text-muted);
+      font-family: var(--ed-font-mono);
+      font-size: 0.6875rem;
+      padding: 0.25rem 0.5rem;
+      cursor: pointer;
+      transition: all var(--ed-duration-fast) var(--ed-ease-out);
+    }
+
+    .copy-btn:hover {
+      background: var(--ed-gray-700);
+      color: var(--ed-white);
+    }
+
+    /* color swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .swatch {
+      aspect-ratio: 1;
+      border-radius: var(--ed-radius-md);
+      border: 1px solid var(--ed-glass-border);
+      display: flex;
+      align-items: flex-end;
+      padding: 0.4rem;
+    }
+
+    .swatch span {
+      font-size: 0.5625rem;
+      font-family: var(--ed-font-mono);
+      color: var(--ed-color-text-muted);
+    }
+
+    /* component preview block */
+    .preview-block {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--ed-glass-border);
+      border-radius: var(--ed-radius-lg);
+      padding: var(--ed-space-xl);
+      margin-bottom: 0.5rem;
+    }
+
+    /* hero badge */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--ed-glass-bg);
+      border: 1px solid var(--ed-glass-border);
+      border-radius: 9999px;
+      padding: 0.35rem 1rem;
+      font-size: 0.75rem;
+      color: var(--ed-color-text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ed-color-success);
+    }
+
+    /* install tabs */
+    .install-options {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--ed-color-border);
+      margin-bottom: 0;
+    }
+
+    .install-tab {
+      padding: 0.5rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ed-color-text-faint);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: all var(--ed-duration-fast) var(--ed-ease-out);
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: var(--ed-font-sans);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .install-tab.active {
+      color: var(--ed-white);
+      border-bottom-color: var(--ed-white);
+    }
+
+    .install-tab:hover {
+      color: var(--ed-color-text);
+    }
+
+    .install-panel {
+      display: none;
+    }
+
+    .install-panel.active {
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .swatch-grid {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <header class="ed-topbar">
+    <a href="#" class="ed-topbar-logo">endark</a>
+    <nav class="ed-topbar-nav">
+      <a href="#install" class="ed-topbar-link">Install</a>
+      <a href="#components" class="ed-topbar-link">Components</a>
+      <a href="#tokens" class="ed-topbar-link">Tokens</a>
+      <a href="https://github.com/kashifulhaque/endark" class="ed-topbar-link" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="ed-container ed-container--wide">
+
+    <!-- HERO -->
+    <section class="showcase ed-animate-fade-up" style="padding-top: 4rem; padding-bottom: 2rem;">
+      <div class="hero-badge"><span class="dot"></span> v0.1.0</div>
+      <h1 class="ed-title ed-text-gradient" style="margin-bottom: 1rem;">endark</h1>
+      <p class="ed-subtitle" style="max-width: 540px;">
+        A monochrome, dark-only CSS library. Glassmorphism meets terminal-editorial aesthetic.
+        Zero dependencies. No build step. One file.
+      </p>
+      <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap;">
+        <a href="#install" class="ed-btn-primary">Get Started</a>
+        <a href="#components" class="ed-glass-btn">Browse Components</a>
+      </div>
+    </section>
+
+    <!-- INSTALL -->
+    <section id="install" class="showcase">
+      <div class="showcase-label">Installation</div>
+      <p style="margin-bottom: 1.5rem; max-width: 540px;">
+        Add the Inter font and link <span class="ed-mono" style="color: var(--ed-color-heading);">endark.css</span>.
+        That's it.
+      </p>
+
+      <div class="install-options">
+        <button class="install-tab active" onclick="switchTab('cdn')">CDN</button>
+        <button class="install-tab" onclick="switchTab('local')">Download</button>
+      </div>
+
+      <div id="tab-cdn" class="install-panel active">
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="cmt">&lt;!--
+            1. Add Inter font --&gt;</span>
+          <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="str">"preconnect"</span> <span
+            class="attr">href</span>=<span class="str">"https://fonts.googleapis.com"</span> <span
+            class="tag">/&gt;</span>
+          <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="str">"preconnect"</span> <span
+            class="attr">href</span>=<span class="str">"https://fonts.gstatic.com"</span> <span
+            class="attr">crossorigin</span> <span class="tag">/&gt;</span>
+          <span class="tag">&lt;link</span> <span class="attr">href</span>=<span
+            class="str">"https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"</span>
+          <span class="attr">rel</span>=<span class="str">"stylesheet"</span> <span class="tag">/&gt;</span>
+
+          <span class="cmt">&lt;!-- 2. Add endark --&gt;</span>
+          <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="str">"stylesheet"</span> <span
+            class="attr">href</span>=<span class="str">"endark.css"</span> <span class="tag">/&gt;</span>
+        </div>
+      </div>
+
+      <div id="tab-local" class="install-panel">
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="cmt">#
+            Download the single CSS file</span>
+          curl -O https://raw.githubusercontent.com/kashifulhaque/endark/main/endark.css
+
+          <span class="cmt"># Then link it in your HTML</span>
+          <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="str">"stylesheet"</span> <span
+            class="attr">href</span>=<span class="str">"endark.css"</span> <span class="tag">/&gt;</span>
+        </div>
+      </div>
+
+      <p class="ed-text-muted" style="font-size: 0.8125rem; margin-top: 1rem;">
+        ~6 KB gzipped. No JavaScript. No build tools. Works with any framework or plain HTML.
+      </p>
+    </section>
+
+    <!-- COLORS -->
+    <section id="tokens" class="showcase">
+      <div class="showcase-label">Color Palette</div>
+      <p class="ed-text-muted" style="font-size: 0.875rem; margin-bottom: 1.5rem;">
+        Strictly monochrome. Grays are the <em>only</em> colors allowed. Two semantic exceptions for status badges.
+      </p>
+      <div class="swatch-grid" style="margin-bottom: 1.5rem;">
+        <div class="swatch" style="background: var(--ed-black);"><span>#000</span></div>
+        <div class="swatch" style="background: var(--ed-gray-950);"><span>950</span></div>
+        <div class="swatch" style="background: var(--ed-gray-900);"><span>900</span></div>
+        <div class="swatch" style="background: var(--ed-gray-800);"><span>800</span></div>
+        <div class="swatch" style="background: var(--ed-gray-700);"><span>700</span></div>
+        <div class="swatch" style="background: var(--ed-gray-600);"><span>600</span></div>
+        <div class="swatch" style="background: var(--ed-gray-500);"><span>500</span></div>
+        <div class="swatch" style="background: var(--ed-gray-400);"><span>400</span></div>
+        <div class="swatch" style="background: var(--ed-gray-300);"><span>300</span></div>
+        <div class="swatch" style="background: var(--ed-gray-200);"><span>200</span></div>
+        <div class="swatch" style="background: var(--ed-gray-100);"><span>100</span></div>
+        <div class="swatch" style="background: var(--ed-white);"><span style="color: var(--ed-gray-700);">#fff</span>
+        </div>
+      </div>
+      <div class="showcase-row" style="gap: 0.5rem;">
+        <div class="swatch" style="background: var(--ed-color-success); width: 80px;"><span
+            style="color: var(--ed-black);">success</span></div>
+        <div class="swatch" style="background: var(--ed-color-error); width: 80px;"><span
+            style="color: var(--ed-black);">error</span></div>
+      </div>
+    </section>
+
+    <!-- COMPONENTS -->
+    <section id="components">
+
+      <!-- Typography -->
+      <div class="showcase">
+        <div class="showcase-label">Typography</div>
+        <div class="preview-block">
+          <h1 style="margin-bottom: 0.25rem;">Heading 1</h1>
+          <h2 style="margin-bottom: 0.25rem;">Heading 2</h2>
+          <h3 style="margin-bottom: 0.25rem;">Heading 3</h3>
+          <h4 style="margin-bottom: 0.25rem;">Heading 4</h4>
+          <h5 style="margin-bottom: 0.25rem;">Heading 5</h5>
+          <h6>Heading 6</h6>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span
+            class="tag">&lt;h1&gt;</span>Heading 1<span class="tag">&lt;/h1&gt;</span>
+          <span class="tag">&lt;h2&gt;</span>Heading 2<span class="tag">&lt;/h2&gt;</span>
+          <span class="cmt">&lt;!-- ...through h6 --&gt;</span>
+        </div>
+
+        <div class="preview-block" style="margin-top: 1.5rem;">
+          <p class="ed-title ed-text-gradient">Gradient Title</p>
+          <p class="ed-section-label" style="margin-top: 1.5rem;">Section Label</p>
+          <p style="margin-top: 1.5rem;">Default body text</p>
+          <p class="ed-text-muted">Muted text</p>
+          <p class="ed-text-faint">Faint text</p>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span
+            class="tag">&lt;p</span> <span class="attr">class</span>=<span class="str">"ed-title
+            ed-text-gradient"</span><span class="tag">&gt;</span>Gradient Title<span class="tag">&lt;/p&gt;</span>
+          <span class="tag">&lt;p</span> <span class="attr">class</span>=<span
+            class="str">"ed-section-label"</span><span class="tag">&gt;</span>Section Label<span
+            class="tag">&lt;/p&gt;</span>
+          <span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="str">"ed-text-muted"</span><span
+            class="tag">&gt;</span>Muted text<span class="tag">&lt;/p&gt;</span>
+          <span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="str">"ed-text-faint"</span><span
+            class="tag">&gt;</span>Faint text<span class="tag">&lt;/p&gt;</span>
+        </div>
+      </div>
+
+      <!-- Glass Cards -->
+      <div class="showcase">
+        <div class="showcase-label">Glass Cards</div>
+        <div class="preview-block">
+          <div class="showcase-row">
+            <div class="ed-glass-card" style="flex: 1; min-width: 200px;">
+              <h4 style="margin-bottom: 0.5rem;">Glass Card</h4>
+              <p class="ed-text-muted" style="font-size: 0.875rem;">Hover to see the subtle background shift and border
+                glow.</p>
+            </div>
+            <div class="ed-glass-card" style="flex: 1; min-width: 200px;">
+              <h4 style="margin-bottom: 0.5rem;">Another Card</h4>
+              <p class="ed-text-muted" style="font-size: 0.875rem;">12px backdrop blur. Works in all modern browsers.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span
+            class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"ed-glass-card"</span><span
+            class="tag">&gt;</span>
+          <span class="tag">&lt;h4&gt;</span>Card Title<span class="tag">&lt;/h4&gt;</span>
+          <span class="tag">&lt;p&gt;</span>Card content...<span class="tag">&lt;/p&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+        </div>
+      </div>
+
+      <!-- Inputs -->
+      <div class="showcase">
+        <div class="showcase-label">Form Inputs</div>
+        <div class="preview-block" style="max-width: 420px;">
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <input type="text" class="ed-glass-input" placeholder="Text input..." />
+            <textarea class="ed-glass-input" placeholder="Textarea..." rows="3"></textarea>
+            <select class="ed-glass-input">
+              <option>Select an option</option>
+              <option>Option A</option>
+              <option>Option B</option>
+            </select>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span
+            class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"text"</span> <span
+            class="attr">class</span>=<span class="str">"ed-glass-input"</span> <span
+            class="attr">placeholder</span>=<span class="str">"Type..."</span> <span class="tag">/&gt;</span>
+          <span class="tag">&lt;textarea</span> <span class="attr">class</span>=<span
+            class="str">"ed-glass-input"</span><span class="tag">&gt;&lt;/textarea&gt;</span>
+          <span class="tag">&lt;select</span> <span class="attr">class</span>=<span
+            class="str">"ed-glass-input"</span><span class="tag">&gt;</span>
+          <span class="tag">&lt;option&gt;</span>Pick one<span class="tag">&lt;/option&gt;</span>
+          <span class="tag">&lt;/select&gt;</span>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="showcase">
+        <div class="showcase-label">Buttons</div>
+        <div class="preview-block">
+          <div class="showcase-row showcase-row--center">
+            <button class="ed-glass-btn">Glass Button</button>
+            <button class="ed-btn-primary">Primary Button</button>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span
+            class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">"ed-glass-btn"</span><span
+            class="tag">&gt;</span>Glass Button<span class="tag">&lt;/button&gt;</span>
+          <span class="tag">&lt;button</span> <span class="attr">class</span>=<span
+            class="str">"ed-btn-primary"</span><span class="tag">&gt;</span>Primary Button<span
+            class="tag">&lt;/button&gt;</span>
+        </div>
+      </div>
+
+      <!-- Badges -->
+      <div class="showcase">
+        <div class="showcase-label">Badges</div>
+        <div class="preview-block">
+          <div class="showcase-row showcase-row--center">
+            <span class="ed-badge">default</span>
+            <span class="ed-badge ed-badge--success">accepted</span>
+            <span class="ed-badge ed-badge--error">rejected</span>
+            <span class="ed-glass-badge">glass badge</span>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span
+            class="tag">&lt;span</span> <span class="attr">class</span>=<span class="str">"ed-badge"</span><span
+            class="tag">&gt;</span>default<span class="tag">&lt;/span&gt;</span>
+          <span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="str">"ed-badge
+            ed-badge--success"</span><span class="tag">&gt;</span>accepted<span class="tag">&lt;/span&gt;</span>
+          <span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="str">"ed-badge
+            ed-badge--error"</span><span class="tag">&gt;</span>rejected<span class="tag">&lt;/span&gt;</span>
+          <span class="tag">&lt;span</span> <span class="attr">class</span>=<span
+            class="str">"ed-glass-badge"</span><span class="tag">&gt;</span>glass badge<span
+            class="tag">&lt;/span&gt;</span>
+        </div>
+      </div>
+
+      <!-- Topbar -->
+      <div class="showcase">
+        <div class="showcase-label">Topbar</div>
+        <div class="preview-block" style="padding: 0; overflow: hidden; border-radius: var(--ed-radius-lg);">
+          <div
+            style="position: relative; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2rem; background: rgba(0,0,0,0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--ed-glass-border);">
+            <span style="color: var(--ed-white); font-weight: 700; font-size: 0.9375rem;">Brand</span>
+            <div style="display: flex; gap: 1.5rem;">
+              <span class="ed-topbar-link" style="cursor: default;">Work</span>
+              <span class="ed-topbar-link active" style="cursor: default;">Projects</span>
+              <span class="ed-topbar-link" style="cursor: default;">Blog</span>
+            </div>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span
+            class="tag">&lt;header</span> <span class="attr">class</span>=<span class="str">"ed-topbar"</span><span
+            class="tag">&gt;</span>
+          <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="str">"/"</span> <span
+            class="attr">class</span>=<span class="str">"ed-topbar-logo"</span><span class="tag">&gt;</span>Brand<span
+            class="tag">&lt;/a&gt;</span>
+          <span class="tag">&lt;nav</span> <span class="attr">class</span>=<span class="str">"ed-topbar-nav"</span><span
+            class="tag">&gt;</span>
+          <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="str">"/work"</span> <span
+            class="attr">class</span>=<span class="str">"ed-topbar-link"</span><span class="tag">&gt;</span>Work<span
+            class="tag">&lt;/a&gt;</span>
+          <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="str">"/projects"</span> <span
+            class="attr">class</span>=<span class="str">"ed-topbar-link active"</span><span
+            class="tag">&gt;</span>Projects<span class="tag">&lt;/a&gt;</span>
+          <span class="tag">&lt;/nav&gt;</span>
+          <span class="tag">&lt;/header&gt;</span>
+        </div>
+      </div>
+
+      <!-- List Items -->
+      <div class="showcase">
+        <div class="showcase-label">List Items</div>
+        <div class="preview-block">
+          <a href="#" class="ed-list-item" onclick="return false">
+            <div class="ed-list-item-title">Building a Monochrome Design System</div>
+            <div class="ed-list-item-description">Why constraints breed creativity in UI design.</div>
+            <div class="ed-list-item-meta"><span>Feb 2026</span><span>5 min read</span></div>
+          </a>
+          <a href="#" class="ed-list-item" onclick="return false">
+            <div class="ed-list-item-title">Glassmorphism Done Right</div>
+            <div class="ed-list-item-description">Subtle effects that enhance without distracting.</div>
+            <div class="ed-list-item-meta"><span>Jan 2026</span><span>3 min read</span></div>
+          </a>
+          <a href="#" class="ed-list-item" onclick="return false">
+            <div class="ed-list-item-title">CSS Custom Properties at Scale</div>
+            <div class="ed-list-item-description">Design tokens that compose cleanly across projects.</div>
+            <div class="ed-list-item-meta"><span>Dec 2025</span><span>8 min read</span></div>
+          </a>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span
+            class="tag">&lt;a</span> <span class="attr">href</span>=<span class="str">"/post"</span> <span
+            class="attr">class</span>=<span class="str">"ed-list-item"</span><span class="tag">&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>=<span
+            class="str">"ed-list-item-title"</span><span class="tag">&gt;</span>Post Title<span
+            class="tag">&lt;/div&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>=<span
+            class="str">"ed-list-item-description"</span><span class="tag">&gt;</span>Summary.<span
+            class="tag">&lt;/div&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>=<span
+            class="str">"ed-list-item-meta"</span><span class="tag">&gt;</span>
+          <span class="tag">&lt;span&gt;</span>Feb 2026<span class="tag">&lt;/span&gt;&lt;span&gt;</span>5 min<span
+            class="tag">&lt;/span&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+          <span class="tag">&lt;/a&gt;</span>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="showcase">
+        <div class="showcase-label">Stat Cards</div>
+        <div class="preview-block">
+          <div class="ed-stat-grid">
+            <div class="ed-stat-card">
+              <div class="ed-stat-value">142</div>
+              <div class="ed-stat-label">Problems Solved</div>
+            </div>
+            <div class="ed-stat-card">
+              <div class="ed-stat-value">12</div>
+              <div class="ed-stat-label">Projects</div>
+            </div>
+            <div class="ed-stat-card">
+              <div class="ed-stat-value">3.8k</div>
+              <div class="ed-stat-label">Commits</div>
+            </div>
+            <div class="ed-stat-card">
+              <div class="ed-stat-value">99%</div>
+              <div class="ed-stat-label">Uptime</div>
+            </div>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span
+            class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"ed-stat-grid"</span><span
+            class="tag">&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"ed-stat-card"</span><span
+            class="tag">&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"ed-stat-value"</span><span
+            class="tag">&gt;</span>142<span class="tag">&lt;/div&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"ed-stat-label"</span><span
+            class="tag">&gt;</span>Solved<span class="tag">&lt;/div&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+        </div>
+      </div>
+
+      <!-- Page Header -->
+      <div class="showcase">
+        <div class="showcase-label">Page Header</div>
+        <div class="preview-block">
+          <div class="ed-page-header" style="margin-bottom: 0;">
+            <h2 class="ed-title" style="font-size: 2.5rem;">Page Title</h2>
+            <p class="ed-subtitle" style="margin-top: 0.25rem; color: var(--ed-color-text-muted);">A brief page
+              description goes here.</p>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span
+            class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"ed-page-header"</span><span
+            class="tag">&gt;</span>
+          <span class="tag">&lt;h1</span> <span class="attr">class</span>=<span class="str">"ed-title"</span><span
+            class="tag">&gt;</span>Page Title<span class="tag">&lt;/h1&gt;</span>
+          <span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="str">"ed-subtitle"</span><span
+            class="tag">&gt;</span>Description<span class="tag">&lt;/p&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+        </div>
+      </div>
+
+      <!-- Loading States -->
+      <div class="showcase">
+        <div class="showcase-label">Loading States</div>
+        <div class="preview-block">
+          <div style="display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-start;">
+            <div style="flex: 1; min-width: 200px;">
+              <p class="ed-section-label" style="margin-bottom: 1rem;">Skeleton</p>
+              <div class="ed-skeleton-card" style="max-width: 300px;">
+                <div class="ed-skeleton ed-skeleton--w-50" style="height: 1rem; margin-bottom: 1rem;"></div>
+                <div class="ed-skeleton-text ed-skeleton--w-full"></div>
+                <div class="ed-skeleton-text ed-skeleton--w-75"></div>
+                <div class="ed-skeleton-text ed-skeleton--w-50"></div>
+              </div>
+            </div>
+            <div style="min-width: 120px;">
+              <p class="ed-section-label" style="margin-bottom: 1rem;">Spinners</p>
+              <div class="showcase-row showcase-row--center" style="gap: 1.5rem;">
+                <div class="ed-spinner ed-spinner--sm"></div>
+                <div class="ed-spinner"></div>
+                <div class="ed-spinner ed-spinner--lg"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="cmt">&lt;!--
+            Skeleton --&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>=<span
+            class="str">"ed-skeleton-card"</span><span class="tag">&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"ed-skeleton
+            ed-skeleton--w-50"</span> <span class="attr">style</span>=<span class="str">"height:1rem"</span><span
+            class="tag">&gt;&lt;/div&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"ed-skeleton-text
+            ed-skeleton--w-full"</span><span class="tag">&gt;&lt;/div&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"ed-skeleton-text
+            ed-skeleton--w-75"</span><span class="tag">&gt;&lt;/div&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+
+          <span class="cmt">&lt;!-- Spinner --&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"ed-spinner"</span><span
+            class="tag">&gt;&lt;/div&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"ed-spinner
+            ed-spinner--lg"</span><span class="tag">&gt;&lt;/div&gt;</span>
+        </div>
+      </div>
+
+      <!-- Prose -->
+      <div class="showcase">
+        <div class="showcase-label">Prose</div>
+        <div class="preview-block">
+          <div class="ed-prose">
+            <h3>Long-form content</h3>
+            <p>The <code>.ed-prose</code> class styles paragraphs, <a href="#">links</a>, lists, blockquotes, code
+              blocks, and tables automatically — no extra classes needed inside.</p>
+            <blockquote>Simplicity is the ultimate sophistication.</blockquote>
+            <ul>
+              <li>Monochrome palette only</li>
+              <li>Dark by default</li>
+              <li>Glass effects for depth</li>
+            </ul>
+            <pre><code>:root {
+  --ed-color-bg: var(--ed-black);
+  --ed-color-heading: var(--ed-white);
+}</code></pre>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span
+            class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"ed-prose"</span><span
+            class="tag">&gt;</span>
+          <span class="tag">&lt;h3&gt;</span>Title<span class="tag">&lt;/h3&gt;</span>
+          <span class="tag">&lt;p&gt;</span>Paragraph with <span class="tag">&lt;a</span> <span
+            class="attr">href</span>=<span class="str">"#"</span><span class="tag">&gt;</span>link<span
+            class="tag">&lt;/a&gt;</span>.<span class="tag">&lt;/p&gt;</span>
+          <span class="tag">&lt;blockquote&gt;</span>A quote.<span class="tag">&lt;/blockquote&gt;</span>
+          <span class="tag">&lt;pre&gt;&lt;code&gt;</span>const x = 42;<span
+            class="tag">&lt;/code&gt;&lt;/pre&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+        </div>
+      </div>
+
+      <!-- Animations -->
+      <div class="showcase">
+        <div class="showcase-label">Animations</div>
+        <div class="preview-block">
+          <p class="ed-section-label" style="margin-bottom: 1rem;">Staggered Entry</p>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <div class="ed-glass-card ed-animate-fade-up ed-stagger"
+              style="--ed-delay: 0ms; flex: 1; min-width: 100px; text-align: center;">
+              <div class="ed-stat-value">1</div>
+              <div class="ed-stat-label">First</div>
+            </div>
+            <div class="ed-glass-card ed-animate-fade-up ed-stagger"
+              style="--ed-delay: 100ms; flex: 1; min-width: 100px; text-align: center;">
+              <div class="ed-stat-value">2</div>
+              <div class="ed-stat-label">Second</div>
+            </div>
+            <div class="ed-glass-card ed-animate-fade-up ed-stagger"
+              style="--ed-delay: 200ms; flex: 1; min-width: 100px; text-align: center;">
+              <div class="ed-stat-value">3</div>
+              <div class="ed-stat-label">Third</div>
+            </div>
+            <div class="ed-glass-card ed-animate-fade-up ed-stagger"
+              style="--ed-delay: 300ms; flex: 1; min-width: 100px; text-align: center;">
+              <div class="ed-stat-value">4</div>
+              <div class="ed-stat-label">Fourth</div>
+            </div>
+          </div>
+        </div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span class="cmt">&lt;!--
+            Staggered fade-up --&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"ed-animate-fade-up
+            ed-stagger"</span> <span class="attr">style</span>=<span class="str">"--ed-delay: 0ms"</span><span
+            class="tag">&gt;</span>1<span class="tag">&lt;/div&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"ed-animate-fade-up
+            ed-stagger"</span> <span class="attr">style</span>=<span class="str">"--ed-delay: 100ms"</span><span
+            class="tag">&gt;</span>2<span class="tag">&lt;/div&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"ed-animate-fade-up
+            ed-stagger"</span> <span class="attr">style</span>=<span class="str">"--ed-delay: 200ms"</span><span
+            class="tag">&gt;</span>3<span class="tag">&lt;/div&gt;</span>
+
+          <span class="cmt">&lt;!-- Other animations --&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>=<span
+            class="str">"ed-animate-fade-in"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>=<span
+            class="str">"ed-animate-slide-in"</span><span class="tag">&gt;</span>...<span
+            class="tag">&lt;/div&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>=<span
+            class="str">"ed-animate-slide-down"</span><span class="tag">&gt;</span>...<span
+            class="tag">&lt;/div&gt;</span>
+        </div>
+      </div>
+
+      <!-- Customization -->
+      <div class="showcase">
+        <div class="showcase-label">Customization</div>
+        <p style="margin-bottom: 1rem; max-width: 540px;">
+          Override any <span class="ed-mono" style="color: var(--ed-color-heading);">--ed-*</span> variable on <span
+            class="ed-mono" style="color: var(--ed-color-heading);">:root</span> to customize the theme:
+        </p>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><span
+            class="kw">:root</span> {
+          <span class="cmt">/* swap the background */</span>
+          <span class="attr">--ed-color-bg</span>: <span class="str">#0a0a0a</span>;
+
+          <span class="cmt">/* rounder corners */</span>
+          <span class="attr">--ed-radius-lg</span>: <span class="str">16px</span>;
+
+          <span class="cmt">/* different font */</span>
+          <span class="attr">--ed-font-sans</span>: <span class="str">"IBM Plex Sans"</span>, sans-serif;
+          }
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="max-width: 1080px; margin: 0 auto; padding: 0 var(--ed-space-xl);">
+    <div class="ed-footer">
+      <span class="ed-footer-text">&copy; 2026 endark &middot; MIT License</span>
+      <div class="ed-footer-links">
+        <a href="https://github.com/kashifulhaque/endark" class="ed-footer-link" target="_blank"
+          rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function switchTab(tab) {
+      document.querySelectorAll('.install-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.install-panel').forEach(p => p.classList.remove('active'));
+      document.querySelector(`[onclick="switchTab('${tab}')"]`).classList.add('active');
+      document.getElementById(`tab-${tab}`).classList.add('active');
+    }
+
+    function copyCode(btn) {
+      const block = btn.parentElement;
+      const text = block.textContent.replace('Copy', '').replace('Copied!', '').trim();
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+      });
+    }
+  </script>
+
+</body>
+
+</html>
